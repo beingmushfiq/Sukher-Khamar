@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  --color-forest-50: #f1f7f4;
+  --color-forest-100: #dcece2;
+  --color-forest-200: #bbd8c8;
+  --color-forest-300: #8ebda3;
+  --color-forest-400: #5f9d7c;
+  --color-forest-500: #45855c;
+  --color-forest-600: #336a49;
+  --color-forest-700: #295439;
+  --color-forest-800: #22442f;
+  --color-forest-900: #1d3928;
+  --color-forest-950: #101e16;
+}
+
+@layer base {
+  :root {
+    --background: 60 30% 98%;
+    --foreground: 20 14% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 4%;
+
+    --primary: 142 45% 25%;
+    --primary-foreground: 60 30% 98%;
+
+    --secondary: 35 30% 88%;
+    --secondary-foreground: 20 14% 4%;
+
+    --muted: 35 10% 90%;
+    --muted-foreground: 25 5% 45%;
+
+    --accent: 45 40% 60%;
+    --accent-foreground: 20 14% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 30% 98%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 142 45% 25%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 142 45% 5%;
+    --foreground: 60 30% 98%;
+
+    --card: 142 45% 8%;
+    --card-foreground: 60 30% 98%;
+
+    --popover: 142 45% 8%;
+    --popover-foreground: 60 30% 98%;
+
+    --primary: 142 45% 40%;
+    --primary-foreground: 60 30% 98%;
+
+    --secondary: 142 20% 15%;
+    --secondary-foreground: 60 30% 98%;
+
+    --muted: 142 20% 15%;
+    --muted-foreground: 142 10% 70%;
+
+    --accent: 45 40% 40%;
+    --accent-foreground: 60 30% 98%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 60 30% 98%;
+
+    --border: 142 20% 15%;
+    --input: 142 20% 15%;
+    --ring: 142 45% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass-morphism {
+  background: rgba(16, 30, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.agro-gradient {
+  background: linear-gradient(135deg, #295439 0%, #45855c 100%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-forest-700 to-forest-500;
+}
